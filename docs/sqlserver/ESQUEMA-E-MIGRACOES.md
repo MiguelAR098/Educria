@@ -12,7 +12,7 @@ O Flyway aplica as migrations no esquema `dbo` em ordem de versão. A tabela `fl
 | [V4 — Índice de pontos da sessão](../../backend/src/main/resources/db/sqlserver/migration/V4__indice_pontuacao_por_sessao.sql) | Indexa aluno e sessão e inclui o valor dos pontos. O filtro seleciona as respostas pontuadas, inclusive as que receberam zero. A consulta pode somar os pontos da sessão usando as colunas do índice. |
 | [V5 — Grupos pedagógicos](../../backend/src/main/resources/db/sqlserver/migration/V5__grupos_pedagogicos.sql) | Separa a iniciativa, as turmas do contexto e o histórico de participação. Cada participação guarda a turma de origem. Uma FK composta exige que essa turma pertença ao contexto. O índice único filtrado permite uma participação aberta por aluno e grupo e preserva as participações encerradas. |
 
-Os scripts legados em `db/migration` pertencem à linha PostgreSQL. Compare-os com os testes antigos executados via `psql` em `backend/src/test/sql`. A configuração atual do SQL Server aponta para `db/sqlserver/migration`. [Migrations legadas](../../backend/src/main/resources/db/migration/) · [Testes SQL](../../backend/src/test/sql/)
+O Flyway usa `db/sqlserver/migration`. O perfil `dev` acrescenta `db/sqlserver/demo` para o catálogo de questões. [Configuração e testes SQL Server](README.md)
 
 ## Chaves, restrições e relacionamentos
 

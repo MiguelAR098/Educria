@@ -494,7 +494,7 @@ class DashboardAluno(unittest.TestCase):
         }, headers={"X-Educria-Client": "web"})
         self.assertEqual(cadastro.status, 201)
 
-    @unittest.skipUnless(os.getenv("EDUCRIA_API_REAL") == "1", "requer backend dev e PostgreSQL")
+    @unittest.skipUnless(os.getenv("EDUCRIA_API_REAL") == "1", "requer backend dev com SQL Server")
     def test_reaprender_apos_sair_e_entrar(self):
         self.cadastrar_na_api_real()
         self.login()
@@ -564,7 +564,7 @@ class DashboardAluno(unittest.TestCase):
         expect(page.locator("p").filter(has_text="Tentativa 1 ·")).to_contain_text("Errou")
         expect(page.locator("p").filter(has_text="Tentativa 2 ·")).to_contain_text("Acertou")
 
-    @unittest.skipUnless(os.getenv("EDUCRIA_API_REAL") == "1", "requer backend dev e PostgreSQL")
+    @unittest.skipUnless(os.getenv("EDUCRIA_API_REAL") == "1", "requer backend dev com SQL Server")
     def test_fluxo_com_api_real(self):
         self.cadastrar_na_api_real()
         self.fluxo()

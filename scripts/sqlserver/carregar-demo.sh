@@ -17,13 +17,12 @@ fi
 banco=$3
 
 raiz=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-sql="$raiz/backend/src/test/sql"
+sql="$raiz/scripts/sqlserver/demo"
 arquivos=(
-  criar_professor_demo.sql
-  criar_professor_portugues_demo.sql
-  criar_alunos_demo.sql
-  criar_desempenho_assuntos_demo.sql
-  criar_historico_demo.sql
+  01-professores.sql
+  02-alunos.sql
+  03-desempenho-assuntos.sql
+  04-historico.sql
 )
 
 {

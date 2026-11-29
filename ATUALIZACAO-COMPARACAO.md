@@ -1,5 +1,7 @@
 # Comparação de sessões do mesmo assunto
 
+> Registro histórico da entrega de comparação de sessões. As instruções de execução da versão atual estão nos guias do repositório. [Codespaces](INICIAR-CODESPACES.md) · [Windows](docs/sqlserver/APRESENTAR_WINDOWS.md)
+
 Base utilizada: `MiguelAR098/Educria`, branch `main`, commit `df991636c733f4d6c28dfca230902d5db37d0956`.
 
 ## O que mudou
@@ -8,7 +10,7 @@ Em **Histórico de sessões → Resultado da sessão**, uma sessão concluída c
 
 Na primeira conclusão do assunto, a tela orienta o aluno a fazer outra sessão. Em sessões ativas ou interrompidas, o resultado continua parcial e a tela explica quando a comparação ficará disponível.
 
-## Como o banco escolhe a referência
+## Seleção da referência na entrega original
 
 O endpoint existente valida o titular da sessão pelo e-mail do usuário autenticado. Uma subconsulta SQL parte do ID da sessão atual e seleciona candidatas com o mesmo `aluno_id`, o mesmo `assunto_id` e ID menor que o atual, seguindo a ordem do histórico existente. Exige `ENCERRADA` nas duas sessões e usa `ORDER BY candidata.id DESC LIMIT 1`. A busca cobre o histórico inteiro. Em seguida a consulta de indicadores, também restrita ao e-mail do titular, agrega apenas a sessão selecionada. Se nenhuma candidata satisfizer os filtros, a API devolve `anterior: null`.
 
@@ -20,33 +22,11 @@ O endpoint existente valida o titular da sessão pelo e-mail do usuário autenti
 - `backend/src/main/java/com/educria/service/HistoricoSessaoService.java` — uso da consulta no resultado.
 - `frontend/app/aluno/historico/[id]/page.tsx` — título da comparação e mensagens para resultado parcial e primeira conclusão.
 - `backend/src/test/java/com/educria/service/SessaoEstudoIT.java` e `frontend/tests/test_dashboard.py` — testes da consulta, do isolamento e dos estados da tela.
-- `ATUALIZACAO-COMPARACAO.md` — este guia.
+- `ATUALIZACAO-COMPARACAO.md` — registro da entrega.
 
-## Aplicar no Windows com o VS Code
+## Cenário previsto na entrega
 
-1. Coloque `educria-comparacao.zip` na pasta do projeto ao lado de `backend` e `frontend`. Pare os processos antigos do backend e do frontend com Ctrl+C. Mantenha o PostgreSQL em execução.
-2. Abra um PowerShell **na pasta que contém o ZIP** e rode o bloco abaixo.
-
-```powershell
-if (!(Test-Path .\backend\pom.xml) -or !(Test-Path .\frontend\package.json)) {
-    throw 'Abra o terminal na pasta que contém backend e frontend.'
-}
-Expand-Archive -LiteralPath .\educria-comparacao.zip -DestinationPath . -Force
-```
-
-3. Para quem inicia o EDUCRIA pelo JAR, use o terminal que já tem as variáveis do banco e do JWT configuradas. Partindo novamente da raiz, gere o JAR atualizado. Depois de aparecer **BUILD SUCCESS**, inicie-o.
-
-```powershell
-mvn -f .\backend\pom.xml package
-```
-
-```powershell
-$env:SPRING_PROFILES_ACTIVE = 'dev'
-java -jar .\backend\target\educria-backend-1.0.0-SNAPSHOT.jar
-```
-
-4. Aguarde `Started EducriaApplication`. Em um segundo terminal na raiz, execute `cd frontend` e depois `npm.cmd run dev`. Abra [o site local](http://localhost:3000).
-5. Para verificar, consulte o resultado de uma sessão interrompida e de duas sessões concluídas do mesmo assunto. A interrompida mostra o aviso. A primeira conclusão mostra a orientação inicial. A segunda mostra a tabela com a primeira, mesmo quando há uma sessão de outro assunto entre elas.
+A verificação funcional consultava o resultado de uma sessão interrompida e de duas sessões concluídas do mesmo assunto. A interrompida mostrava o aviso e a primeira conclusão mostrava a orientação inicial. A segunda mostrava a tabela com a primeira, mesmo quando havia uma sessão de outro assunto entre elas.
 
 ## Testes executados
 

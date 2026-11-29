@@ -1,42 +1,17 @@
 # EDUCRIA · Reaprendizagem de questões e atalhos de teclado
 
-## Aplicar no Windows pelo VS Code
+> Registro histórico da entrega de reaprendizagem. As instruções de execução da versão atual estão nos guias do repositório. [Codespaces](INICIAR-CODESPACES.md) · [Windows](docs/sqlserver/APRESENTAR_WINDOWS.md)
 
-1. Abra a pasta do seu EDUCRIA que contém `backend` e `frontend`. Coloque `educria-reaprendizagem.zip` ao lado delas. O pacote inclui a melhoria de teclado da etapa 15 parte 1.
-2. Pare o frontend e o backend com Ctrl+C nos terminais em que estão rodando. Mantenha o PostgreSQL em execução. Na raiz do projeto, abra um terminal PowerShell e execute o bloco abaixo. Ele verifica o diretório antes de extrair os arquivos.
+O pacote `educria-reaprendizagem.zip` incluía a melhoria de teclado da etapa 15 parte 1.
 
-```powershell
-if ((Test-Path .\backend\pom.xml) -and (Test-Path .\frontend\package.json)) {
-    Expand-Archive -LiteralPath .\educria-reaprendizagem.zip -DestinationPath . -Force
-} else {
-    throw 'Abra o terminal na pasta que contém backend e frontend.'
-}
-```
-
-3. No mesmo terminal da raiz, com as credenciais de desenvolvimento que você já usa para o banco e o JWT, inicie o backend. A V9 é aplicada ao iniciar. O perfil dev disponibiliza a carga de Matemática.
-
-```powershell
-$env:SPRING_PROFILES_ACTIVE = 'dev'
-mvn -f .\backend\pom.xml spring-boot:run
-```
-
-4. Aguarde a mensagem `Started EducriaApplication`. Abra outro terminal PowerShell na raiz e inicie o frontend já instalado.
-
-```powershell
-Set-Location .\frontend
-npm.cmd run dev
-```
-
-5. Abra [o EDUCRIA local](http://localhost:3000). Em uma instalação de desenvolvimento já configurada, esses dois processos e o banco são suficientes. No computador de 4 GB, faça compilações e testes em sequência. No Codespaces, o mesmo ZIP se aplica à raiz e o iniciador existente continua disponível com `SPRING_PROFILES_ACTIVE=dev bash scripts/iniciar.sh`.
-
-## Verificar pelo site
+## Roteiro de verificação da entrega original
 
 - Entre como aluno, abra **Fazer atividade**, escolha **Somar e subtrair** e inicie. Clique na margem cinza à direita do cartão. Pressione 2 para marcar B e depois 3 para trocar para C. A correção começa quando você aciona **Enviar resposta**.
 - Envie uma alternativa incorreta. A página apresenta uma dica e indica uma questão para reaprender. Pause e saia. Entre novamente, abra a sessão e clique em **Retomar sessão**. A pendência deve continuar lá.
 - Clique em **Próxima questão** e responda às seguintes. Havendo material, duas outras apresentações separam o erro da repetição. Quando voltar à mesma questão, a seleção estará vazia. Você pode errar novamente. Ao acertar, a pendência sai e a primeira revisão vence no dia seguinte, no calendário de São Paulo.
 - Abra **Histórico de sessões** no painel. O resultado agrupa as tentativas pela questão. Em **Minhas revisões** aparece o agendamento vigente. Uma sessão com pendências pode ser pausada e retomada.
 
-## Decisões e persistência
+## Decisões e persistência da entrega original
 
 A sequência de apresentações tem um número crescente chamado `passo`. A lista original de até dez questões distintas continua em `sessao_questoes`. Uma nova apresentação de questão já vista avança o passo, mantendo a mesma contagem de questões distintas. A questão atual e o passo sobrevivem a uma pausa, login ou reinicialização.
 
@@ -77,7 +52,7 @@ Demais caminhos a partir da raiz do projeto.
 | `frontend/app/aluno/atividade/[id]/page.tsx`, `frontend/lib/estudo.ts` | Atalhos após clique na margem, dicas, contagem de pendências, passo no envio e seleção vazia em cada nova tentativa. |
 | `frontend/app/aluno/historico/page.tsx`, `frontend/app/aluno/historico/[id]/page.tsx`, `frontend/lib/historico.ts` | Exibir questões distintas, total de tentativas e respostas agrupadas por questão. |
 | `backend/src/test/java/com/educria/service/SessaoEstudoIT.java`, `backend/src/test/sql/verificar_v9.sql`, `frontend/tests/test_dashboard.py` | Cobrir a nova regra, o upgrade V8 → V9 e a interação no navegador. |
-| `ATUALIZACAO-REAPRENDIZAGEM.md` | Este relatório e o guia de aplicação. |
+| `ATUALIZACAO-REAPRENDIZAGEM.md` | Registro da entrega. |
 
 ## Validação desta entrega
 

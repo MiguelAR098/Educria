@@ -7,6 +7,7 @@ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -40,6 +41,39 @@ class SqlServerIT extends IntegracaoSqlServer {
         assertEquals(1000, id("select cast(ident_seed('dbo.recados') as bigint)"));
         assertEquals(10, id("select cast(ident_incr('dbo.recados') as bigint)"));
         assertEquals(3, id("select count(*) from dbo.materias where nome in (N'Matemática',N'Português',N'Ciências')"));
+    }
+
+    @Test
+    void inicializaEProtegeODesempenhoPorAlunoEAssunto() {
+        long matematica = id("select id from dbo.materias where nome=N'Matemática'");
+        assertEquals(8, id("select count_big(*) from dbo.assuntos where materia_id=?", matematica));
+        long fracoes = id("select id from dbo.assuntos where materia_id=? and nome=N'frações'", matematica);
+        String hash = encoder.encode(segredoTemporario());
+        var alunos = db.queryForList("""
+                insert dbo.usuarios(email,nome,senha,perfil) output inserted.id
+                values (?,N'Aluno de teste',?,N'ALUNO'), (?,N'Outro aluno de teste',?,N'ALUNO')
+                """, Long.class, UUID.randomUUID() + "@example.test", hash, UUID.randomUUID() + "@example.test", hash);
+        long aluno = alunos.getFirst();
+        long outro = alunos.getLast();
+        db.update("insert dbo.alunos(usuario_id) values (?),(?)", aluno, outro);
+
+        long paresEsperados = 2 * id("select count_big(*) from dbo.assuntos");
+        String niveisIniciais = """
+                select count_big(*) from dbo.desempenho_por_assunto where aluno_id in (?,?)
+                and nivel_atual=1 and total_acertos=0 and total_erros=0 and erros_consecutivos=0
+                """;
+        assertEquals(paresEsperados, id(niveisIniciais, aluno, outro));
+        assertThrows(DataIntegrityViolationException.class, () -> db.update(
+                "insert dbo.desempenho_por_assunto(aluno_id,assunto_id) values (?,?)", aluno, fracoes));
+
+        String atualizarNivel = "update dbo.desempenho_por_assunto set nivel_atual=? where aluno_id=? and assunto_id=?";
+        for (int nivel : new int[]{0, 11}) {
+            assertThrows(DataIntegrityViolationException.class, () -> db.update(atualizarNivel, nivel, aluno, fracoes));
+        }
+        assertEquals(1, db.update(atualizarNivel, 10, aluno, fracoes));
+        assertEquals(10, id("select nivel_atual from dbo.desempenho_por_assunto where aluno_id=? and assunto_id=?",
+                aluno, fracoes));
+        assertEquals(paresEsperados - 1, id(niveisIniciais, aluno, outro));
     }
 
     @Test

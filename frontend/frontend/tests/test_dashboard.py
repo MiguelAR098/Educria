@@ -292,7 +292,7 @@ class DashboardAluno(unittest.TestCase):
         expect(page.get_by_text("Nível inicial: sem registro · Nível final: sem registro")).to_be_visible()
         expect(page.get_by_text("Nível inicial: 6 · Nível final: 7")).to_have_count(0)
 
-    @unittest.skipUnless(os.getenv("EDUCRIA_API_REAL") == "1", "requer backend dev e PostgreSQL")
+    @unittest.skipUnless(os.getenv("EDUCRIA_API_REAL") == "1", "requer backend dev com SQL Server")
     def test_fluxo_com_api_real(self):
         cadastro = self.contexto.request.post("/api/auth/register", data={
             "nome": "Aluno de teste", "email": self.email, "senha": self.senha,

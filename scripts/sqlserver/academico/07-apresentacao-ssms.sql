@@ -1,8 +1,8 @@
 -- Apresentação de Banco de Dados do EduCria. Selecione um bloco inteiro por vez,
 -- incluindo a validação no começo do bloco. GO separa os blocos no SSMS.
 -- Intercale 05-dicionario.sql para chaves e restrições e 03-verificacao.sql para
--- as 22 contagens, IDENTITY(1000,10) e as cinco agregações. Consulte o guia
--- docs/sqlserver/ROTEIRO-APRESENTACAO-BANCO.md para a ordem completa.
+-- as 22 contagens, IDENTITY(1000,10) e as cinco agregações. A preparação da
+-- base acadêmica está documentada em docs/sqlserver/README.md.
 
 -- Bloco 1. Confirme a instância, a base, os marcadores e as migrations.
 IF (DB_NAME() <> N'educria_sqlserver_teste_academico'

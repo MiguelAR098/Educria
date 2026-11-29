@@ -12,18 +12,17 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $sqlcmd = Get-Command sqlcmd.exe -CommandType Application
-$raiz = Join-Path $PSScriptRoot '../..'
+$sql = Join-Path $PSScriptRoot 'demo'
 $arquivos = @(
-    'criar_professor_demo.sql'
-    'criar_professor_portugues_demo.sql'
-    'criar_alunos_demo.sql'
-    'criar_desempenho_assuntos_demo.sql'
-    'criar_historico_demo.sql'
+    '01-professores.sql'
+    '02-alunos.sql'
+    '03-desempenho-assuntos.sql'
+    '04-historico.sql'
 )
 
 $lotes = @((Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot 'carga-demo-inicio.sql')))
 foreach ($arquivo in $arquivos) {
-    $lotes += (Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $raiz "backend/src/test/sql/$arquivo")) + "`nGO`n"
+    $lotes += (Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $sql $arquivo)) + "`nGO`n"
 }
 $lotes += "COMMIT TRANSACTION;`nGO`n"
 

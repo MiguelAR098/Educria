@@ -1,6 +1,8 @@
 # EDUCRIA · Alterações e verificação
 
-A base é `educria.zip`. O conteúdo de `educria-modelo.zip` foi aplicado nos caminhos equivalentes. O ZIP consolidado abre diretamente na raiz do projeto.
+> Registro histórico da adaptação original para Codespaces. Para executar a versão atual com SQL Server, consulte o guia atualizado. [Guia de Codespaces](INICIAR-CODESPACES.md)
+
+A base do pacote era `educria.zip`. O conteúdo de `educria-modelo.zip` foi aplicado nos caminhos equivalentes. O ZIP consolidado abria diretamente na raiz do projeto.
 
 ## Herdado do pacote de desempenho
 

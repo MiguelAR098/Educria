@@ -224,6 +224,32 @@ class CoberturaBancoQuestoesIT extends IntegracaoSqlServer {
     }
 
     @Test
+    void cargaDemoPreservaAtividadeEQuestaoHomonimasForaDoIdReservado() throws Exception {
+        String titulo = "Demonstração de Matemática do EDUCRIA";
+        String enunciado = "Quanto é 7 + 8?";
+        long atividade = id("insert dbo.atividades(titulo) output inserted.id values (?)", titulo);
+        long questao = id("""
+                insert dbo.questoes(atividade_id,ordem,enunciado,resposta_correta)
+                output inserted.id values (?,1,?,N'B')
+                """, atividade, enunciado);
+        String buscarAtividade = "select * from dbo.atividades where id=?";
+        String buscarQuestao = "select * from dbo.questoes where id=?";
+        var atividadeAntes = db.queryForList(buscarAtividade, atividade);
+        var questaoAntes = db.queryForList(buscarQuestao, questao);
+        String seed = cargaDemo();
+
+        for (int carga = 0; carga < 2; carga++) {
+            db.execute(seed);
+            assertEquals(1, id("select count_big(*) from dbo.atividades where id=-1 and titulo=?", titulo));
+            assertEquals(1, id("""
+                    select count_big(*) from dbo.questoes where atividade_id=-1 and ordem=1 and enunciado=?
+                    """, enunciado));
+            assertEquals(atividadeAntes, db.queryForList(buscarAtividade, atividade));
+            assertEquals(questaoAntes, db.queryForList(buscarQuestao, questao));
+        }
+    }
+
+    @Test
     void ampliaCargaOriginalSemAlterarEdicoesInativasOuHistorico() throws Exception {
         String seed = cargaDemo();
         prepararCargaLegada(seed);

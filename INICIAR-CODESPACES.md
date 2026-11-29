@@ -42,9 +42,9 @@ node scripts/verificar.mjs
 
 ## Separar as provas acadêmicas
 
-Reserve a base `educria` deste contêiner para a demonstração da aplicação. Use **outra base nova, descartável e marcada** para as provas acadêmicas. Aplique somente V1 e V2 na segunda base, com configuração padrão. Depois execute a carga acadêmica, as verificações e as consultas antes de criar contas pelo site. O seed acadêmico depende de tabelas de usuários, turmas e atividades vazias.
+Reserve a base `educria` deste contêiner para a demonstração da aplicação. Para as provas acadêmicas, crie a base `educria_sqlserver_teste_academico` com o marcador `EducriaAmbiente=descartavel`. Aponte a URL JDBC explicitamente para essa base em uma execução separada do backend com o perfil padrão, que aplica V1–V5. A carga acadêmica usa tabelas de usuários, turmas e atividades vazias.
 
-O iniciador fixa a URL de desenvolvimento em `educria`. A segunda base precisa de uma execução independente de Flyway apontada explicitamente para ela. O script de apoio PowerShell foi preparado para Windows com autenticação integrada. A execução equivalente no contêiner Linux requer uma sessão local de `sqlcmd`, confirmação do nome e do marcador e fornecimento do BCrypt pelo procedimento acadêmico. O roteiro Windows é a referência de reprodução disponível para essa parte. [Roteiro da carga acadêmica e verificações](docs/sqlserver/README.md#execução-no-windows)
+Depois de aplicar as migrations e encerrar o backend acadêmico, use `scripts/sqlserver/academico.sh` para carregar os dados, executar as verificações e consultar o dicionário no contêiner. [Preparação da base e comandos acadêmicos](docs/sqlserver/README.md#provas-acadêmicas)
 
 Para parar a aplicação, use **Ctrl+C** no terminal do iniciador. `docker compose stop db` para o contêiner e preserva os dados do volume `mssql_dados`. As credenciais do `.env` são exclusivas do desenvolvimento.
 
